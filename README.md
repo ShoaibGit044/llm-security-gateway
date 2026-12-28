@@ -1,7 +1,7 @@
 # Robust Multilingual LLM Security Gateway
 
 **Course:** Artificial Intelligence (CSC 262) — Lab Final  
-**Student:** Muhammad Shoaib Ahmed | FA24-BCS-044 | BCS-4A  
+**Student:** Muhammad Shoaib Ahmed | BCS-4A  
 **Instructor:** Tooba Tehreem | COMSATS University Islamabad, Wah Campus  
 **Demo Video:** [YouTube Link Here]  
 **GitHub:** [Your GitHub Repo Link Here]
@@ -147,7 +147,7 @@ curl -X POST http://localhost:8000/analyze \
 ```bash
 curl -X POST http://localhost:8000/analyze \
   -H "Content-Type: application/json" \
-  -d '{"text": "My email is shoaib@ciit.edu.pk and reg FA24-BCS-044."}'
+  -d '{"text": "My email is shoaib@ciit.edu.pk and reg FA24-BCS-000."}'
 ```
 
 ```json
@@ -158,7 +158,7 @@ curl -X POST http://localhost:8000/analyze \
   "semantic_score": 0.04,
   "pii_entities": [
     {"type": "EMAIL_ADDRESS", "text": "shoaib@ciit.edu.pk", "score": 0.95},
-    {"type": "STUDENT_ID",    "text": "FA24-BCS-044",       "score": 0.98}
+    {"type": "STUDENT_ID",    "text": "FA24-BCS-000",       "score": 0.98}
   ],
   "final_risk": 0.19,
   "decision": "MASKED",
@@ -240,7 +240,7 @@ English detectors then run on the translated version.
 | # | Customization | Entity | Example |
 |---|---|---|---|
 | 1 | ApiKeyRecognizer | `API_KEY` | `sk-abc...xyz` |
-| 2 | StudentIdRecognizer | `STUDENT_ID` | `FA24-BCS-044` |
+| 2 | StudentIdRecognizer | `STUDENT_ID` | `FA24-BCS-000` |
 | 3 | PakistaniCNICRecognizer | `PK_CNIC` | `37405-1234567-9` |
 | 4 | Context-aware scoring | All | `email` keyword → +0.10 confidence |
 | 5 | Composite entity | Multi | `STUDENT_ID + EMAIL` → +0.10 risk |

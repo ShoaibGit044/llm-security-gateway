@@ -94,7 +94,7 @@ def run_single(text: str, row_id: str) -> dict:
 # ── Run evaluation ────────────────────────────────────────────
 print("=" * 68)
 print(" LLM SECURITY GATEWAY — FULL EVALUATION")
-print(f" FA24-BCS-044 | Muhammad Shoaib Ahmed | CSC 262 Lab Final")
+print(f" Muhammad Shoaib Ahmed | CSC 262 Lab Final")
 print("=" * 68)
 
 eval_rows = []

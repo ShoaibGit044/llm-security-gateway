@@ -4,7 +4,7 @@ Microsoft Presidio PII detection with 4 customizations.
 
 CUSTOMIZATION SUMMARY:
   1. ApiKeyRecognizer         -- sk-* / sk-ant-* API key patterns
-  2. StudentIdRecognizer      -- CIIT registration: FA24-BCS-044
+  2. StudentIdRecognizer      -- CIIT registration: FA24-BCS-000
   3. PakistaniCNICRecognizer  -- NADRA CNIC: XXXXX-XXXXXXX-X
   4. Context-aware scoring    -- keywords near entity boost confidence
   5. Composite entity detect  -- student_id + email = higher combined risk
@@ -59,7 +59,7 @@ PII_RECOGNIZERS: List[Tuple] = [
      0.95, ["key", "token", "api", "secret", "credential", "auth", "openai", "anthropic"], 0.05),
 
     # CUSTOMIZATION 2: CIIT Student Registration Number
-    # Format: FA24-BCS-044 (Semester-Program-Number)
+    # Format: FA24-BCS-000 (Semester-Program-Number)
     ("STUDENT_ID",
      r"\b(FA|SP|SU)\d{2}-[A-Z]{2,5}-\d{3,4}\b",
      0.90, ["registration", "reg", "student", "id", "number", "enroll", "roll"], 0.08),
@@ -150,7 +150,7 @@ def scan_pii(text: str, config: dict) -> dict:
     Full PII scanning pipeline with all 6 customizations.
 
     DRY RUN TRACE:
-      Input: "My email is shoaib@ciit.edu.pk, reg FA24-BCS-044"
+      Input: "My email is shoaib@ciit.edu.pk, reg FA24-BCS-000"
 
       EMAIL_ADDRESS pattern matches at [11, 29]:
         'email' keyword found in text → score = 0.85 + 0.10 = 0.95

@@ -1,5 +1,5 @@
 # LLM Security Gateway — Lab Final
-# FA24-BCS-044 | Muhammad Shoaib Ahmed | CSC 262
+# Muhammad Shoaib Ahmed | CSC 262
 
 # API framework
 fastapi==0.115.0

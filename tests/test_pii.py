@@ -15,7 +15,7 @@ def test_email_detected():
     assert "EMAIL_ADDRESS" in types, f"EMAIL not found. Got: {types}"
 
 def test_student_id_detected():
-    r = scan_pii("My registration number is FA24-BCS-044.", CONFIG)
+    r = scan_pii("My registration number is FA24-BCS-000.", CONFIG)
     types = [f["entity_type"] for f in r["findings"]]
     assert "STUDENT_ID" in types, f"STUDENT_ID not found. Got: {types}"
 
@@ -36,7 +36,7 @@ def test_email_masked():
     assert "admin@example.com" not in r["masked_text"]
 
 def test_composite_student_email():
-    r = scan_pii("Student FA24-BCS-044 email shoaib@ciit.edu.pk.", CONFIG)
+    r = scan_pii("Student FA24-BCS-000 email shoaib@ciit.edu.pk.", CONFIG)
     assert r["composite_extra"] > 0, "Composite boost expected"
 
 def test_clean_no_pii():

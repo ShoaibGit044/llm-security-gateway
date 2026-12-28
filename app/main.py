@@ -66,7 +66,7 @@ audit_logger      = get_audit_logger(
 app = FastAPI(
     title="Robust Multilingual LLM Security Gateway",
     description=(
-        "AI Lab Final — CSC 262 | FA24-BCS-044 | Muhammad Shoaib Ahmed\n\n"
+        "AI Lab Final — CSC 262 | Muhammad Shoaib Ahmed\n\n"
         "Hybrid injection detection (rule + semantic) + multilingual support "
         "+ Presidio PII + auditable policy decisions."
     ),
